@@ -1,0 +1,23 @@
+import numpy as np
+from sklearn.linear_model import LinearRegression
+
+X = np.array([[1], [2], [3], [4], [5]])      # must be 2D
+y = np.array([35, 40, 50, 55, 65])
+
+model = LinearRegression()
+model.fit(X, y)
+
+m, c = model.coef_[0], model.intercept_
+print(f"Slope (m)     : {m:.2f}")
+print(f"Intercept (c) : {c:.2f}")
+print(f"Equation      : marks = {m:.2f} * hours + {c:.2f}")
+
+# Predict for 6 hours with predict() and by hand (y = mx + c)
+print("predict([[6]])  :", round(model.predict([[6]])[0], 2))
+print("m*6 + c         :", round(m * 6 + c, 2))
+
+# Residuals = actual - predicted
+residuals = y - model.predict(X)
+print("Residuals       :", np.round(residuals, 2))
+print("Sum of residuals:", round(residuals.sum(), 6), "(~0 for OLS)")
+print("MSE (train)     :", round(np.mean(residuals ** 2), 3))
